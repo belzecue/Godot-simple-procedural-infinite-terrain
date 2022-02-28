@@ -38,8 +38,7 @@ var generatorHasHeightFunc:bool = false
 var player
 
 # Chunk loading
-var loadedChunks = []
-var loadedChunkPositions = PoolVector2Array([])
+var loadedChunks = {} # vector2 (pos) = meshInstance
 
 # Second thread
 var thread
@@ -283,8 +282,7 @@ func clean():
 			subChild.queue_free()
 		child.queue_free()
 	# Empty arrays
-	loadedChunkPositions = PoolVector2Array([])
-	loadedChunks = []
+	loadedChunks = {}
 	# Restart thread
 	threadTime = 0
 	if not threadActive:
@@ -435,24 +433,22 @@ func generate_chunk(chunkIndex: Vector2):
 		meshInstance.call_deferred("add_child", staticBody)
 	
 	# Add to loaded
-	loadedChunkPositions.append(chunkIndex)
-	loadedChunks.append(meshInstance)
+	loadedChunks[chunkIndex] = meshInstance
 
 	# Emit signal
 	emit_signal("chunk_spawned",chunkIndex,meshInstance)
 
 # Remove chunk
-func remove_chunk(chunkIndex: int):
+func remove_chunk(chunkIndex: Vector2):
 	# Free nodes
 	var chunk = loadedChunks[chunkIndex]
 	for child in chunk.get_children():
 		child.queue_free()
 	chunk.call_deferred("queue_free")
 	# Emit signal
-	emit_signal("chunk_removed",loadedChunkPositions[chunkIndex])
+	emit_signal("chunk_removed", chunkIndex)
 	# Remove from array
-	loadedChunks.remove(chunkIndex)
-	loadedChunkPositions.remove(chunkIndex)
+	loadedChunks.erase(chunkIndex)
 	
 
 #
@@ -486,18 +482,17 @@ func map_update(_i):
 					neededChunks.append(Vector2(-ring,y-ring)+currentChunk)
 		# Generate needed chunks
 		for chunkIndex in neededChunks:
-			if not chunkIndex in loadedChunkPositions:
+			if not chunkIndex in loadedChunks:
 				generate_chunk(chunkIndex)
 				break
 		# Remove unneeded chunks
-		for i in loadedChunkPositions.size():
-			var chunkPos = loadedChunkPositions[i]
-			if not chunkPos in neededChunks:
+		for i in loadedChunks:
+			if not i in neededChunks:
 				remove_chunk(i)
 				break
 		# Finish thread if dynamicGeneration is disabled and generation is done
 		if not dynamicGeneration:
-			if loadedChunkPositions.size() == neededChunks.size():
+			if loadedChunks.size() == neededChunks.size():
 				threadActive = false
 
 # Increase threadTime
