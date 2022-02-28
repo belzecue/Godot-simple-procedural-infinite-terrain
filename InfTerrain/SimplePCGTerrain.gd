@@ -455,7 +455,7 @@ func remove_chunk(chunkIndex: Vector2):
 # Chunk System
 #
 
-# Update map
+# Update map at mapUpdateTime rate
 func map_update(_i):
 	while threadActive:
 		if threadTime < mapUpdateTime:
@@ -470,25 +470,25 @@ func map_update(_i):
 		currentChunk.x = floor(playerPosition.x/gridSize.x)
 		currentChunk.y = floor(playerPosition.z/gridSize.y)
 		# Define needed chunks
-		var neededChunks = PoolVector2Array([])
-		neededChunks.append(currentChunk)
+		var neededChunks = {}
+		neededChunks[currentChunk] = null
 		if chunkLoadRadius != 0:
 			for ring in range(1, chunkLoadRadius+1):
 				for x in range(ring*2+1):
-					neededChunks.append(Vector2(x-ring,-ring)+currentChunk)
-					neededChunks.append(Vector2(x-ring,ring)+currentChunk)
+					neededChunks[Vector2(x-ring,-ring)+currentChunk] = null
+					neededChunks[Vector2(x-ring,ring)+currentChunk] = null
 				for y in range(1,ring*2):
-					neededChunks.append(Vector2(ring,y-ring)+currentChunk)
-					neededChunks.append(Vector2(-ring,y-ring)+currentChunk)
+					neededChunks[Vector2(ring,y-ring)+currentChunk] = null
+					neededChunks[Vector2(-ring,y-ring)+currentChunk] = null
 		# Generate needed chunks
 		for chunkIndex in neededChunks:
 			if not chunkIndex in loadedChunks:
 				generate_chunk(chunkIndex)
 				break
 		# Remove unneeded chunks
-		for i in loadedChunks:
-			if not i in neededChunks:
-				remove_chunk(i)
+		for chunkIndex in loadedChunks:
+			if not chunkIndex in neededChunks:
+				remove_chunk(chunkIndex)
 				break
 		# Finish thread if dynamicGeneration is disabled and generation is done
 		if not dynamicGeneration:
