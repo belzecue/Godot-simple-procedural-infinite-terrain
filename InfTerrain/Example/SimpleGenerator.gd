@@ -40,15 +40,15 @@ func _ready():
 
 # Controls
 var enterKeyPressed = false
-func _unhandled_input(event):
-	if event is InputEventKey:
-		if event.scancode == KEY_ENTER:
-			if event.pressed and not enterKeyPressed:
-				randomize_noise()
-				get_node("../SimplePCGTerrain").clean()
-				enterKeyPressed = true
-			elif !event.pressed and enterKeyPressed:
-				enterKeyPressed = false
+#func _unhandled_input(event):
+#	if event is InputEventKey:
+#		if event.scancode == KEY_ENTER:
+#			if event.pressed and not enterKeyPressed:
+#				randomize_noise()
+#				get_node("../SimplePCGTerrain").clean()
+#				enterKeyPressed = true
+#			elif !event.pressed and enterKeyPressed:
+#				enterKeyPressed = false
 
 # Debug messages (from SimplePCGTerrain signals)
 export var maxDebugLines: int = 20

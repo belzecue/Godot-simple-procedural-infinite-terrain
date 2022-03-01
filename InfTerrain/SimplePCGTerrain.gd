@@ -47,7 +47,8 @@ var loadedChunks = {} # vector2 (pos) = meshInstance
 var thread
 var threadTime = 0.0
 var threadActive = true
-var mutex: Mutex
+#onready var mutex: Mutex = Mutex.new()
+onready var threadTimeMutex: Mutex = Mutex.new()
 
 # Quad corners
 const cornerVectors = PoolVector2Array([
@@ -113,7 +114,6 @@ func _ready():
 	if playerNode:
 		player = get_node(playerNode)
 	# Create thread
-	mutex = Mutex.new()
 	thread = Thread.new()
 	thread.start(self, "map_update", 0)
 
@@ -444,11 +444,14 @@ func remove_chunk(chunkIndex: Vector2):
 # Update map at mapUpdateTime rate
 func map_update(_i):
 	while threadActive:
-		mutex.lock()
+		#mutex.lock()
+		threadTimeMutex.lock()
 		if threadTime < mapUpdateTime:
-			mutex.unlock()
+			threadTimeMutex.unlock()
+			#mutex.unlock()
 			continue
 		threadTime = 0.0
+		threadTimeMutex.unlock()
 		# Get player position
 		var playerPosition = translation
 		if player:
@@ -478,13 +481,42 @@ func map_update(_i):
 			if not chunkIndex in neededChunks:
 				remove_chunk(chunkIndex)
 				break
-		mutex.unlock()
+		#mutex.unlock()
 
 # Increase threadTime
 func _process(delta):
+	threadTimeMutex.lock()
 	threadTime += delta
+	threadTimeMutex.unlock()
 
 # Close thread on exit
 func _exit_tree():
 	threadActive = false
 	thread.wait_to_finish()
+
+
+"""
+# These need to be mutexed
+threadActive
+threadTime
+
+# The rest are only read from the second thread and untouched
+# by the main thread after initialisaton, so don't require any mutex.
+mapUpdateTime
+player
+gridSize
+chunkLoadRadius
+loadedChunks
+tilesheetSize
+tileMargin
+materials
+materialFilters
+materialValues
+marchingSquares
+generatorHasValueFunc
+generatorHasHeightFunc
+cornerVectors
+cell
+offset
+addCollision
+"""
