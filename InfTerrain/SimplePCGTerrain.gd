@@ -1,3 +1,7 @@
+# Based on MIT-licensed code: Copyright (c) 2021 Alex Karev (SandEbru)
+# https://github.com/alex-karev/godot-simple-procedural-terrain
+# https://github.com/belzecue/godot-simple-procedural-terrain/blob/main/LICENSE
+
 # Procedural 3d terrain with tilemaps
 extends Spatial
 class_name SimplePCGTerrain
@@ -425,8 +429,6 @@ func generate_chunk(chunkIndex: Vector2):
 func remove_chunk(chunkIndex: Vector2):
 	# Free nodes
 	var chunk = loadedChunks[chunkIndex]
-	for child in chunk.get_children():
-		child.queue_free()
 	chunk.call_deferred("queue_free")
 	# Emit signal
 	emit_signal("chunk_removed", chunkIndex)
