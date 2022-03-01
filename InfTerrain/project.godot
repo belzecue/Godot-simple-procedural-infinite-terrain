@@ -20,8 +20,8 @@ _global_script_class_icons={
 
 [application]
 
-config/name="220227"
-run/main_scene="res://Example/Exmaple(MultipleMaterials).tscn"
+config/name="InfTerrain"
+run/main_scene="res://Example/Example (MultipleMaterials).tscn"
 config/icon="res://icon.png"
 
 [physics]
