@@ -22,7 +22,7 @@ func get_height(pos):
 	return height
 
 
-# Radomises noise
+# Randomises noise
 func randomize_noise():
 	if noise:
 		randomize()
