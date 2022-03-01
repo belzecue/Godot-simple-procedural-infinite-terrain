@@ -8,7 +8,6 @@ signal chunk_removed(chunkIndex)
 
 # Generator
 export(NodePath) var generatorNode
-export var dynamicGeneration:bool = true
 export(NodePath) var playerNode
 # Chunk System
 export var chunkLoadRadius: int = 0
@@ -44,6 +43,7 @@ var loadedChunks = {} # vector2 (pos) = meshInstance
 var thread
 var threadTime = 0.0
 var threadActive = true
+var mutex: Mutex
 
 # Quad corners
 const cornerVectors = PoolVector2Array([
@@ -109,6 +109,7 @@ func _ready():
 	if playerNode:
 		player = get_node(playerNode)
 	# Create thread
+	mutex = Mutex.new()
 	thread = Thread.new()
 	thread.start(self, "map_update", 0)
 
@@ -274,25 +275,7 @@ func get_trigs_marching(corners: PoolIntArray):
 # Terrain Generation
 #
 
-# Clean from previously generated content
-func clean():
-	# Remove all nodes
-	for child in get_children():
-		for subChild in get_children():
-			subChild.queue_free()
-		child.queue_free()
-	# Empty arrays
-	loadedChunks = {}
-	# Restart thread
-	threadTime = 0
-	if not threadActive:
-		threadActive = true
-		thread.wait_to_finish()
-		thread = Thread.new()
-		thread.start(self, "map_update", 0)
-
 # Generate new surface
-
 
 # Generate chunk
 func generate_chunk(chunkIndex: Vector2):
@@ -458,7 +441,9 @@ func remove_chunk(chunkIndex: Vector2):
 # Update map at mapUpdateTime rate
 func map_update(_i):
 	while threadActive:
+		mutex.lock()
 		if threadTime < mapUpdateTime:
+			mutex.unlock()
 			continue
 		threadTime = 0.0
 		# Get player position
@@ -490,10 +475,7 @@ func map_update(_i):
 			if not chunkIndex in neededChunks:
 				remove_chunk(chunkIndex)
 				break
-		# Finish thread if dynamicGeneration is disabled and generation is done
-		if not dynamicGeneration:
-			if loadedChunks.size() == neededChunks.size():
-				threadActive = false
+		mutex.unlock()
 
 # Increase threadTime
 func _process(delta):
