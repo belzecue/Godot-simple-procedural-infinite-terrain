@@ -44,9 +44,6 @@ Arrows to move
 "
 align = 1
 valign = 1
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="ChunkDebug" type="Label" parent="."]
 margin_right = 40.0

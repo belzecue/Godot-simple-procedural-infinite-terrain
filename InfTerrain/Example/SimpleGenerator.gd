@@ -53,15 +53,18 @@ var enterKeyPressed = false
 # Debug messages (from SimplePCGTerrain signals)
 export var maxDebugLines: int = 20
 var debugLines = 0
+onready var label: Node = get_node("../ChunkDebug")
+
 func chunk_spawned(chunkIndex, chunkNode):
-	get_node("../ChunkDebug").text += "\nChunk spawned: "+str(chunkIndex)
+	label.text += "\nChunk spawned: " +str(chunkIndex)
 	debugLines += 1
 	skip_lines()
 
 func chunk_removed(chunkIndex):
-	get_node("../ChunkDebug").text += ". Chunk removed: "+str(chunkIndex)
+	label.text += ". Chunk removed: " +str(chunkIndex)
+
 
 func skip_lines():
 	if debugLines > maxDebugLines:
-		get_node("../ChunkDebug").lines_skipped += debugLines - maxDebugLines
+		label.lines_skipped += debugLines - maxDebugLines
 		debugLines = maxDebugLines
