@@ -412,19 +412,24 @@ func generate_chunk(chunkIndex: Vector2):
 		
 	# Add collision
 	if addCollision:
-		var concaveShape = ConcavePolygonShape.new()
-		concaveShape.set_faces(faces)
-		var collisionShape = CollisionShape.new()
-		collisionShape.shape = concaveShape
-		var staticBody = StaticBody.new()
-		staticBody.add_child(collisionShape)
-		meshInstance.call_deferred("add_child", staticBody)
+		call_deferred("add_collision_node", faces, meshInstance)
 	
 	# Add to loaded
 	loadedChunks[chunkIndex] = meshInstance
 
 	# Emit signal
 	emit_signal("chunk_spawned",chunkIndex,meshInstance)
+
+
+func add_collision_node(faces: PoolVector3Array, meshInstance: MeshInstance) -> void:
+	var concaveShape = ConcavePolygonShape.new()
+	concaveShape.set_faces(faces)
+	var collisionShape = CollisionShape.new()
+	collisionShape.shape = concaveShape
+	var staticBody = StaticBody.new()
+	staticBody.add_child(collisionShape)
+	meshInstance.add_child(staticBody)
+
 
 # Remove chunk
 func remove_chunk(chunkIndex: Vector2):
