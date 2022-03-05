@@ -44,7 +44,7 @@ var player
 
 # Chunk loading
 var loadedChunks = {} # vector2 (pos) = meshInstance
-
+var inProgressChunks = {} # vector2 (pos) = null
 # Second thread
 #var thread: 
 #var threadTime = 0.0
@@ -291,6 +291,10 @@ func get_trigs_marching(corners: PoolIntArray):
 
 # Generate chunk
 func generate_chunk(chunkIndex: Vector2):
+	mutex.lock()
+	inProgressChunks[chunkIndex] = null
+	mutex.unlock()
+	
 	var faces = PoolVector3Array()
 	var cornerValues = PoolIntArray()
 	var cornerHeights = PoolRealArray()
@@ -424,6 +428,7 @@ func generate_chunk(chunkIndex: Vector2):
 	
 	# Add to loaded
 	mutex.lock()
+	inProgressChunks.erase(chunkIndex)
 	loadedChunks[chunkIndex] = meshInstance
 	mutex.unlock()
 
@@ -481,7 +486,7 @@ func map_update(_i):
 				neededChunks[Vector2(-ring,y-ring)+currentChunk] = null
 	# Generate needed chunks
 	for chunkIndex in neededChunks:
-		if not chunkIndex in loadedChunks:
+		if not chunkIndex in loadedChunks and not chunkIndex in inProgressChunks:
 			generate_chunk(chunkIndex)
 			break
 	# Remove unneeded chunks
@@ -492,6 +497,7 @@ func map_update(_i):
 
 
 func _physics_process(delta):
+	threadPool.add_work(self, "map_update")
 	threadPool.add_work(self, "map_update")
 
 
