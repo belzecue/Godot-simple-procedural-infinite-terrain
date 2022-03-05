@@ -13,9 +13,15 @@ _global_script_classes=[ {
 "class": "SimplePCGTerrain",
 "language": "GDScript",
 "path": "res://SimplePCGTerrain.gd"
+}, {
+"base": "Node",
+"class": "WorkerThreadPool",
+"language": "GDScript",
+"path": "res://WorkerThreadPool.gd"
 } ]
 _global_script_class_icons={
-"SimplePCGTerrain": ""
+"SimplePCGTerrain": "",
+"WorkerThreadPool": ""
 }
 
 [application]

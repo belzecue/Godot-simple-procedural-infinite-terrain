@@ -11,6 +11,7 @@ signal chunk_spawned(chunkIndex)
 signal chunk_removed(chunkIndex)
 
 # Generator
+export(NodePath) var threadPoolNode
 export(NodePath) var generatorNode
 export(NodePath) var playerNode
 # Chunk System
@@ -35,6 +36,7 @@ export var tileMargin: Vector2 = Vector2(0.01,0.01)
 export var offset: Vector3 = Vector3(-0.5,0,-0.5)
 
 # Generator
+var threadPool: WorkerThreadPool
 var generator
 var generatorHasValueFunc:bool = false
 var generatorHasHeightFunc:bool = false
@@ -44,11 +46,11 @@ var player
 var loadedChunks = {} # vector2 (pos) = meshInstance
 
 # Second thread
-var thread
-var threadTime = 0.0
-var threadActive = true
-#onready var mutex: Mutex = Mutex.new()
-onready var threadTimeMutex: Mutex = Mutex.new()
+#var thread: 
+#var threadTime = 0.0
+#var threadActive = true
+onready var mutex: Mutex = Mutex.new()
+#onready var threadTimeMutex: Mutex = Mutex.new()
 
 # Quad corners
 const cornerVectors = PoolVector2Array([
@@ -105,7 +107,8 @@ func _ready():
 	# Signals
 	connect("chunk_spawned", self, "chunk_spawned")
 	connect("chunk_removed", self, "chunk_removed")
-	
+	if threadPoolNode:
+		threadPool = get_node(threadPoolNode) as WorkerThreadPool
 	# Find generator
 	if generatorNode:
 		generator = get_node(generatorNode)
@@ -118,8 +121,9 @@ func _ready():
 	if playerNode:
 		player = get_node(playerNode)
 	# Create thread
-	thread = Thread.new()
-	thread.start(self, "map_update", 0)
+	#thread = Thread.new()
+	#thread.start(self, "map_update", 0)
+
 
 #
 # Utility Functions
@@ -419,10 +423,12 @@ func generate_chunk(chunkIndex: Vector2):
 		call_deferred("add_collision_node", faces, meshInstance)
 	
 	# Add to loaded
+	mutex.lock()
 	loadedChunks[chunkIndex] = meshInstance
+	mutex.unlock()
 
 	# Emit signal
-	emit_signal("chunk_spawned",chunkIndex)
+	#emit_signal("chunk_spawned",chunkIndex)
 
 
 func add_collision_node(faces: PoolVector3Array, meshInstance: MeshInstance) -> void:
@@ -441,9 +447,11 @@ func remove_chunk(chunkIndex: Vector2):
 	var chunk = loadedChunks[chunkIndex]
 	chunk.call_deferred("queue_free")
 	# Emit signal
-	emit_signal("chunk_removed", chunkIndex)
+	#emit_signal("chunk_removed", chunkIndex)
 	# Remove from array
+	mutex.lock()
 	loadedChunks.erase(chunkIndex)
+	mutex.unlock()
 	
 
 #
@@ -452,76 +460,40 @@ func remove_chunk(chunkIndex: Vector2):
 
 # Update map at mapUpdateTime rate
 func map_update(_i):
-	while threadActive:
-		#mutex.lock()
-		threadTimeMutex.lock()
-		if threadTime < mapUpdateTime:
-			threadTimeMutex.unlock()
-			#mutex.unlock()
-			continue
-		threadTime = 0.0
-		threadTimeMutex.unlock()
-		# Get player position
-		var playerPosition = translation
-		if player:
-			playerPosition = player.translation
-		# Define current chunk
-		var currentChunk = Vector2.ZERO
-		currentChunk.x = floor(playerPosition.x/gridSize.x)
-		currentChunk.y = floor(playerPosition.z/gridSize.y)
-		# Define needed chunks
-		var neededChunks = {}
-		neededChunks[currentChunk] = null
-		if chunkLoadRadius != 0:
-			for ring in range(1, chunkLoadRadius+1):
-				for x in range(ring*2+1):
-					neededChunks[Vector2(x-ring,-ring)+currentChunk] = null
-					neededChunks[Vector2(x-ring,ring)+currentChunk] = null
-				for y in range(1,ring*2):
-					neededChunks[Vector2(ring,y-ring)+currentChunk] = null
-					neededChunks[Vector2(-ring,y-ring)+currentChunk] = null
-		# Generate needed chunks
-		for chunkIndex in neededChunks:
-			if not chunkIndex in loadedChunks:
-				generate_chunk(chunkIndex)
-				break
-		# Remove unneeded chunks
-		for chunkIndex in loadedChunks:
-			if not chunkIndex in neededChunks:
-				remove_chunk(chunkIndex)
-				break
-		#mutex.unlock()
-
-# Debug messages (from SimplePCGTerrain signals)
-export var maxDebugLines: int = 20
-var debugLines = 0
-onready var label: Node = get_node("../ChunkDebug")
-
-func chunk_spawned(chunkIndex):
-	label.text += "\nChunk spawned: " +str(chunkIndex)
-	debugLines += 1
-	skip_lines()
-
-func chunk_removed(chunkIndex):
-	label.text += ". Chunk removed: " +str(chunkIndex)
+	# Get player position
+	var playerPosition = translation
+	if player:
+		playerPosition = player.translation
+	# Define current chunk
+	var currentChunk = Vector2.ZERO
+	currentChunk.x = floor(playerPosition.x/gridSize.x)
+	currentChunk.y = floor(playerPosition.z/gridSize.y)
+	# Define needed chunks
+	var neededChunks = {}
+	neededChunks[currentChunk] = null
+	if chunkLoadRadius != 0:
+		for ring in range(1, chunkLoadRadius+1):
+			for x in range(ring*2+1):
+				neededChunks[Vector2(x-ring,-ring)+currentChunk] = null
+				neededChunks[Vector2(x-ring,ring)+currentChunk] = null
+			for y in range(1,ring*2):
+				neededChunks[Vector2(ring,y-ring)+currentChunk] = null
+				neededChunks[Vector2(-ring,y-ring)+currentChunk] = null
+	# Generate needed chunks
+	for chunkIndex in neededChunks:
+		if not chunkIndex in loadedChunks:
+			generate_chunk(chunkIndex)
+			break
+	# Remove unneeded chunks
+	for chunkIndex in loadedChunks:
+		if not chunkIndex in neededChunks:
+			remove_chunk(chunkIndex)
+			break
 
 
-func skip_lines():
-	if debugLines > maxDebugLines:
-		label.lines_skipped += debugLines - maxDebugLines
-		debugLines = maxDebugLines
+func _physics_process(delta):
+	threadPool.add_work(self, "map_update")
 
-
-# Increase threadTime
-func _process(delta):
-	threadTimeMutex.lock()
-	threadTime += delta
-	threadTimeMutex.unlock()
-
-# Close thread on exit
-func _exit_tree():
-	threadActive = false
-	thread.wait_to_finish()
 
 
 """
