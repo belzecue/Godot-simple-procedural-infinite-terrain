@@ -1,14 +1,15 @@
-[gd_resource type="Environment" load_steps=2 format=2]
+[gd_resource type="Environment" load_steps=3 format=2]
 
-[sub_resource type="ProceduralSky" id=1]
-sky_top_color = Color( 0.947625, 0.95, 0.9025, 1 )
+[ext_resource path="res://abandoned_slipway_2k.exr" type="Texture" id=1]
+
+[sub_resource type="PanoramaSky" id=1]
+panorama = ExtResource( 1 )
 
 [resource]
-background_mode = 1
+background_mode = 3
 background_sky = SubResource( 1 )
 background_color = Color( 0.529412, 0.988235, 1, 1 )
-ambient_light_color = Color( 0.25098, 0.25098, 0.25098, 1 )
-ambient_light_sky_contribution = 0.0
+background_energy = 0.33
 fog_color = Color( 0, 0, 0, 1 )
 fog_sun_color = Color( 0, 0, 0, 1 )
 fog_depth_begin = 85.0
