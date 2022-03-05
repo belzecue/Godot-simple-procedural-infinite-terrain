@@ -20,6 +20,8 @@ distance_fade_max_distance = 75.0
 
 [node name="SimplePlayerController" parent="." instance=ExtResource( 4 )]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.7379, 0 )
+speed = 10.0
+gravity = 4.0
 
 [node name="SimpleTerrainGenerator" type="Node" parent="."]
 script = ExtResource( 2 )
