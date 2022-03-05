@@ -407,7 +407,7 @@ func generate_chunk(chunkIndex: Vector2):
 						# Add vertex
 						st.add_uv(Vector2(vert.x,vert.z)*tileSize*textureSize+uvPos*textureSize)
 						var vertex = (vert+cellPos+offset)*cellSize
-						st.add_smooth_group(true)
+						#st.add_smooth_group(true)
 						st.add_vertex(vertex)
 						faces.append(vertex)
 					
