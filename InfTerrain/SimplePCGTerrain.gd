@@ -291,9 +291,7 @@ func get_trigs_marching(corners: PoolIntArray):
 
 # Generate chunk
 func generate_chunk(chunkIndex: Vector2):
-	mutex.lock()
 	inProgressChunks[chunkIndex] = null
-	mutex.unlock()
 	
 	var faces = PoolVector3Array()
 	var cornerValues = PoolIntArray()
@@ -427,10 +425,8 @@ func generate_chunk(chunkIndex: Vector2):
 		call_deferred("add_collision_node", faces, meshInstance)
 	
 	# Add to loaded
-	mutex.lock()
 	inProgressChunks.erase(chunkIndex)
 	loadedChunks[chunkIndex] = meshInstance
-	mutex.unlock()
 
 	# Emit signal
 	#emit_signal("chunk_spawned",chunkIndex)
@@ -454,9 +450,7 @@ func remove_chunk(chunkIndex: Vector2):
 	# Emit signal
 	#emit_signal("chunk_removed", chunkIndex)
 	# Remove from array
-	mutex.lock()
 	loadedChunks.erase(chunkIndex)
-	mutex.unlock()
 	
 
 #
@@ -465,6 +459,7 @@ func remove_chunk(chunkIndex: Vector2):
 
 # Update map at mapUpdateTime rate
 func map_update(_i):
+	mutex.lock()
 	# Get player position
 	var playerPosition = translation
 	if player:
@@ -495,10 +490,11 @@ func map_update(_i):
 			remove_chunk(chunkIndex)
 			break
 
+	mutex.unlock()
 
 func _physics_process(delta):
-	threadPool.add_work(self, "map_update")
-	threadPool.add_work(self, "map_update")
+	if threadPool.work_queue.size() < threadPool.default_worker_thread_count:
+		threadPool.add_work(self, "map_update")
 
 
 

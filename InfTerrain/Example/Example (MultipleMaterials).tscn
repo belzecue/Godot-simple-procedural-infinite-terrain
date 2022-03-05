@@ -39,4 +39,4 @@ rect_clip_content = true
 
 [node name="ThreadPool" type="Node" parent="."]
 script = ExtResource( 5 )
-default_worker_thread_count = 2
+default_worker_thread_count = 1
