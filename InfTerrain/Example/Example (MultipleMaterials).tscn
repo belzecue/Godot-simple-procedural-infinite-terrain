@@ -12,6 +12,9 @@ period = 50.0
 
 [sub_resource type="SpatialMaterial" id=2]
 albedo_texture = ExtResource( 1 )
+distance_fade_mode = 1
+distance_fade_min_distance = 90.0
+distance_fade_max_distance = 75.0
 
 [node name="Spatial" type="Spatial"]
 
@@ -40,3 +43,7 @@ rect_clip_content = true
 [node name="ThreadPool" type="Node" parent="."]
 script = ExtResource( 5 )
 default_worker_thread_count = 1
+
+[node name="DirectionalLight" type="DirectionalLight" parent="."]
+transform = Transform( 0.515607, -0.627275, -0.583675, 0, -0.681207, 0.732091, -0.856826, -0.377471, -0.351235, 0, 0, 0 )
+shadow_color = Color( 0.22, 0.22, 0.22, 1 )

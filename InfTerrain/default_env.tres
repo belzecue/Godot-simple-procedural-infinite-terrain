@@ -4,5 +4,11 @@
 sky_top_color = Color( 0.947625, 0.95, 0.9025, 1 )
 
 [resource]
-background_mode = 2
+background_mode = 1
 background_sky = SubResource( 1 )
+ambient_light_color = Color( 0.25098, 0.25098, 0.25098, 1 )
+ambient_light_sky_contribution = 0.0
+fog_color = Color( 0, 0, 0, 1 )
+fog_sun_color = Color( 0, 0, 0, 1 )
+fog_depth_begin = 85.0
+fog_depth_end = 90.0
