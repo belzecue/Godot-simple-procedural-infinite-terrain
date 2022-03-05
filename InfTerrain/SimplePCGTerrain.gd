@@ -7,7 +7,7 @@ extends Spatial
 class_name SimplePCGTerrain
 
 # Signals
-signal chunk_spawned(chunkIndex, chunkNode)
+signal chunk_spawned(chunkIndex)
 signal chunk_removed(chunkIndex)
 
 # Generator
@@ -102,6 +102,10 @@ const cell = PoolRealArray([
 
 # Connect to generator and start mesh generation
 func _ready():
+	# Signals
+	connect("chunk_spawned", self, "chunk_spawned")
+	connect("chunk_removed", self, "chunk_removed")
+	
 	# Find generator
 	if generatorNode:
 		generator = get_node(generatorNode)
@@ -418,7 +422,7 @@ func generate_chunk(chunkIndex: Vector2):
 	loadedChunks[chunkIndex] = meshInstance
 
 	# Emit signal
-	emit_signal("chunk_spawned",chunkIndex,meshInstance)
+	emit_signal("chunk_spawned",chunkIndex)
 
 
 func add_collision_node(faces: PoolVector3Array, meshInstance: MeshInstance) -> void:
@@ -487,6 +491,26 @@ func map_update(_i):
 				remove_chunk(chunkIndex)
 				break
 		#mutex.unlock()
+
+# Debug messages (from SimplePCGTerrain signals)
+export var maxDebugLines: int = 20
+var debugLines = 0
+onready var label: Node = get_node("../ChunkDebug")
+
+func chunk_spawned(chunkIndex):
+	label.text += "\nChunk spawned: " +str(chunkIndex)
+	debugLines += 1
+	skip_lines()
+
+func chunk_removed(chunkIndex):
+	label.text += ". Chunk removed: " +str(chunkIndex)
+
+
+func skip_lines():
+	if debugLines > maxDebugLines:
+		label.lines_skipped += debugLines - maxDebugLines
+		debugLines = maxDebugLines
+
 
 # Increase threadTime
 func _process(delta):

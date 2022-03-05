@@ -38,33 +38,4 @@ func _ready():
 
 # Additional enhancements
 
-# Controls
-var enterKeyPressed = false
-#func _unhandled_input(event):
-#	if event is InputEventKey:
-#		if event.scancode == KEY_ENTER:
-#			if event.pressed and not enterKeyPressed:
-#				randomize_noise()
-#				get_node("../SimplePCGTerrain").clean()
-#				enterKeyPressed = true
-#			elif !event.pressed and enterKeyPressed:
-#				enterKeyPressed = false
 
-# Debug messages (from SimplePCGTerrain signals)
-export var maxDebugLines: int = 20
-var debugLines = 0
-onready var label: Node = get_node("../ChunkDebug")
-
-func chunk_spawned(chunkIndex, chunkNode):
-	label.text += "\nChunk spawned: " +str(chunkIndex)
-	debugLines += 1
-	skip_lines()
-
-func chunk_removed(chunkIndex):
-	label.text += ". Chunk removed: " +str(chunkIndex)
-
-
-func skip_lines():
-	if debugLines > maxDebugLines:
-		label.lines_skipped += debugLines - maxDebugLines
-		debugLines = maxDebugLines
