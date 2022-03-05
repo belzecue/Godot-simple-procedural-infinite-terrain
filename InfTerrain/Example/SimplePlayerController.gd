@@ -2,6 +2,7 @@ extends KinematicBody
 
 export var mouse_sensitivity: float = 0.005
 export var speed: float = 20.0
+export var ground_hugging: float = 10.0
 export var gravity: float = 8.0
 export var spawnHeight: float = 10.0
 export var deathHeight: float = -20.0
@@ -11,6 +12,7 @@ var dir := Vector3.ZERO
 onready var physics_body: KinematicBody = self
 onready var visual_body: Spatial = $Camera
 onready var visual_body_target: Spatial = $CamHead
+onready var meshInstance: MeshInstance = $MeshInstance
 
 # Variables.
 var visual_body_transform_old: Transform
@@ -36,6 +38,9 @@ func moveCamera():
 
 # Controls
 func _unhandled_input(event):
+	if Input.is_action_just_pressed("ui_toggle_mesh"):
+		meshInstance.visible = not meshInstance.visible
+	
 	# WASD
 	#axis = Vector2.ZERO
 	dir = Vector3.ZERO
@@ -67,7 +72,15 @@ func _physics_process(delta):
 
 func _process(delta):
 	# Interpolate movement for visual body.
-	visual_body.global_transform = visual_body_transform_old.interpolate_with(
+#	visual_body.global_transform = visual_body_transform_old.interpolate_with(
+#		visual_body_target.global_transform,
+#		Engine.get_physics_interpolation_fraction()
+#	)
+	var new_transform: Transform = visual_body_transform_old.interpolate_with(
 		visual_body_target.global_transform,
 		Engine.get_physics_interpolation_fraction()
+	)
+	visual_body.global_transform = visual_body.global_transform.interpolate_with(
+		new_transform,
+		delta * ground_hugging
 	)
