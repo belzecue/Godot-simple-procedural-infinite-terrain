@@ -316,6 +316,8 @@ func generate_chunk(chunkIndex: Vector2):
 		# Create new SurfaceTool
 		var st = SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		st.add_smooth_group(true)
+
 		# Set material
 		st.set_material(materials[surfaceIndex])
 		# Set material filter
@@ -407,7 +409,6 @@ func generate_chunk(chunkIndex: Vector2):
 						# Add vertex
 						st.add_uv(Vector2(vert.x,vert.z)*tileSize*textureSize+uvPos*textureSize)
 						var vertex = (vert+cellPos+offset)*cellSize
-						#st.add_smooth_group(true)
 						st.add_vertex(vertex)
 						faces.append(vertex)
 					
