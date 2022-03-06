@@ -13,6 +13,7 @@ period = 50.0
 [sub_resource type="SpatialMaterial" id=2]
 flags_vertex_lighting = true
 albedo_texture = ExtResource( 1 )
+metallic_specular = 0.65
 roughness = 0.8
 distance_fade_mode = 2
 distance_fade_min_distance = 90.0
