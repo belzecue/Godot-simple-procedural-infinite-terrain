@@ -2,14 +2,13 @@ extends KinematicBody
 
 export var mouse_sensitivity: float = 0.005
 export var speed: float = 20.0
-export var smoothing: float = 10.0
+export (float, 0, 1) var smoothing: float = 0.6
 export var gravity: float = 8.0
 export var spawnHeight: float = 10.0
 export var deathHeight: float = -20.0
 var dir := Vector3.ZERO
 
 # Assigned nodes.
-onready var physics_body: KinematicBody = self
 onready var visual_body: Spatial = $Camera
 onready var visual_body_target: Spatial = $CamHead
 onready var meshInstance: MeshInstance = $MeshInstance
@@ -17,12 +16,12 @@ onready var meshInstance: MeshInstance = $MeshInstance
 # Variables.
 var visual_body_transform_old: Transform
 
-
 func _init():
 	if Engine.physics_jitter_fix != 0: Engine.physics_jitter_fix = 0
 
 
 func _ready():
+	smoothing = 1.0 - smoothing
 	set_physics_process(false)
 	remove_child(visual_body)
 	call_deferred("moveCamera")
@@ -32,7 +31,6 @@ func _ready():
 
 func moveCamera():
 	get_parent().add_child(visual_body)
-	#visual_body.set_as_toplevel(true)
 	set_physics_process(true)
 
 
@@ -63,6 +61,7 @@ func _unhandled_input(event):
 func _physics_process(delta):
 	# Store last position
 	visual_body_transform_old = visual_body_target.global_transform 
+	
 	var velocity = dir.normalized() *speed + Vector3.DOWN*gravity
 	move_and_slide(velocity, Vector3.UP)
 	# Fix endless fall
@@ -71,25 +70,14 @@ func _physics_process(delta):
 
 
 func _process(delta):
-	# Interpolate movement for visual body.
-#	visual_body.global_transform = visual_body_transform_old.interpolate_with(
-#		visual_body_target.global_transform,
-#		Engine.get_physics_interpolation_fraction()
-#	)
 	
-	var gpif: float = Engine.get_physics_interpolation_fraction()
 	var new_transform: Transform = visual_body_transform_old.interpolate_with(
 		visual_body_target.global_transform,
-		gpif
+		Engine.get_physics_interpolation_fraction()
 	)
-	
-	var origin_diff: Vector3 = new_transform.origin - visual_body.global_transform.origin
-	
-	# Compensate for frame delay by extrapolating new origin
-	new_transform.origin += origin_diff * (1.0 - gpif)
-	
+#
 	visual_body.global_transform = visual_body.global_transform.interpolate_with(
 		new_transform,
-		delta * smoothing
+		smoothing
 	)
 	
