@@ -2,6 +2,9 @@
 
 [resource]
 code = "// NOTE: Shader automatically converted from Godot Engine 3.4.3.stable's SpatialMaterial.
+// Unlike using Godot's native spatialmaterial distance fader, this shader calculates
+// vertex depth uniformly.
+// NOTE: must update the cameraPos property via _process.
 
 shader_type spatial;
 render_mode blend_mix,depth_draw_opaque,cull_back,diffuse_burley,specular_schlick_ggx,vertex_lighting;
@@ -21,7 +24,6 @@ uniform vec3 uv2_offset;
 // uniform vec3 centerPos = vec3(0.0, 0.0, 0.0);
 uniform vec3 cameraPos = vec3(0.0, 0.0, 0.0);
 
-varying float distanceToCam; // distance from cam to center
 varying vec4 world_pos;  // of current vertex
 varying float vertexToCam; // distance from current vertex to the camera
 
@@ -31,7 +33,6 @@ void vertex() {
 
     world_pos = WORLD_MATRIX * vec4(VERTEX, 1.0);  // get coords as world coords
     vertexToCam = distance(world_pos.xyz, cameraPos);
-    // distanceToCam = distance(centerPos, cameraPos);  // could be computed outside shader but easier to debug this way
 }
 
 
