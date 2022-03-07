@@ -70,12 +70,13 @@ func _physics_process(delta):
 
 
 func _process(delta):
-	
+	# Physics fraction
 	var new_transform: Transform = visual_body_transform_old.interpolate_with(
 		visual_body_target.global_transform,
 		Engine.get_physics_interpolation_fraction()
 	)
-#
+
+	# Smoothing
 	visual_body.global_transform = visual_body.global_transform.interpolate_with(
 		new_transform,
 		smoothing
