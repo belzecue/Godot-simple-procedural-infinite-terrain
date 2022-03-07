@@ -18,10 +18,20 @@ uniform vec3 uv1_offset;
 uniform vec3 uv2_scale;
 uniform vec3 uv2_offset;
 
+// uniform vec3 centerPos = vec3(0.0, 0.0, 0.0);
+uniform vec3 cameraPos = vec3(0.0, 0.0, 0.0);
+
+varying float distanceToCam; // distance from cam to center
+varying vec4 world_pos;  // of current vertex
+varying float vertexToCam; // distance from current vertex to the camera
 
 void vertex() {
 	ROUGHNESS=roughness;
 	UV=UV*uv1_scale.xy+uv1_offset.xy;
+
+    world_pos = WORLD_MATRIX * vec4(VERTEX, 1.0);  // get coords as world coords
+    vertexToCam = distance(world_pos.xyz, cameraPos);
+    // distanceToCam = distance(centerPos, cameraPos);  // could be computed outside shader but easier to debug this way
 }
 
 
@@ -35,7 +45,7 @@ void fragment() {
 	ROUGHNESS = roughness;
 	SPECULAR = specular;
 	{
-		float fade_distance=-VERTEX.z;
+		float fade_distance = vertexToCam;
 		float fade=clamp(smoothstep(distance_fade_min,distance_fade_max,fade_distance),0.0,1.0);
 		int x = int(FRAGCOORD.x) % 4;
 		int y = int(FRAGCOORD.y) % 4;

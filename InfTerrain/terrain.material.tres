@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=2]
+
+[ext_resource path="res://terrain.shader.tres" type="Shader" id=1]
+
+[resource]
+shader = ExtResource( 1 )
+shader_param/albedo = null
+shader_param/specular = null
+shader_param/metallic = null
+shader_param/distance_fade_min = null
+shader_param/distance_fade_max = null
+shader_param/roughness = null
+shader_param/point_size = null
+shader_param/uv1_scale = null
+shader_param/uv1_offset = null
+shader_param/uv2_scale = null
+shader_param/uv2_offset = null
+shader_param/cameraPos = Vector3( 0, 0, 0 )
