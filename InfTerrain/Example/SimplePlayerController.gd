@@ -2,7 +2,7 @@ extends KinematicBody
 
 export var mouse_sensitivity: float = 0.005
 export var speed: float = 20.0
-export (float, 0, 1) var smoothing: float = 0.6
+export (float, 0, 0.95) var smoothing: float = 0.6
 export var gravity: float = 8.0
 export var spawnHeight: float = 10.0
 export var deathHeight: float = -20.0

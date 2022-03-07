@@ -25,6 +25,7 @@ distance_fade_max_distance = 75.0
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.7379, 0 )
 mouse_sensitivity = 0.01
 speed = 10.0
+smoothing = 0.95
 
 [node name="SimpleTerrainGenerator" type="Node" parent="."]
 script = ExtResource( 2 )
