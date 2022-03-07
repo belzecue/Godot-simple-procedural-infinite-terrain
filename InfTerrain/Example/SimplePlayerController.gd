@@ -2,7 +2,7 @@ extends KinematicBody
 
 export var mouse_sensitivity: float = 0.005
 export var speed: float = 20.0
-export var ground_hugging: float = 10.0
+export var smoothing: float = 10.0
 export var gravity: float = 8.0
 export var spawnHeight: float = 10.0
 export var deathHeight: float = -20.0
@@ -76,11 +76,20 @@ func _process(delta):
 #		visual_body_target.global_transform,
 #		Engine.get_physics_interpolation_fraction()
 #	)
+	
+	var gpif: float = Engine.get_physics_interpolation_fraction()
 	var new_transform: Transform = visual_body_transform_old.interpolate_with(
 		visual_body_target.global_transform,
-		Engine.get_physics_interpolation_fraction()
+		gpif
 	)
+	
+	var origin_diff: Vector3 = new_transform.origin - visual_body.global_transform.origin
+	
+	# Compensate for frame delay by extrapolating new origin
+	new_transform.origin += origin_diff * (1.0 - gpif)
+	
 	visual_body.global_transform = visual_body.global_transform.interpolate_with(
 		new_transform,
-		delta * ground_hugging
+		delta * smoothing
 	)
+	
