@@ -17,7 +17,7 @@ export(NodePath) var playerNode
 # Chunk System
 export var chunkLoadRadius: int = 0
 #export var chunkSize: Vector2 = Vector2(50,50)
-export var mapUpdateTime: float = 0.1
+#export var mapUpdateTime: float = 0.1
 # Grid size (for 1 chunk)
 export var gridSize: Vector2 = Vector2(51,51)
 # Enabling/Disabling marching squares
