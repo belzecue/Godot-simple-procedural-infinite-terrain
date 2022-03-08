@@ -26,9 +26,6 @@ export var marchingSquares: bool = true
 export var addCollision: bool = true
 # Material
 export(Array, Material) var materials
-enum {ALL, WHITELIST, BLACKLIST}
-export(Array, int, "all", "whitelist", "blacklist") var materialFilters
-export(Array, String) var materialValues
 # Tilesheet
 export var tilesheetSize: Vector2 = Vector2(2,2)
 export var tileMargin: Vector2 = Vector2(0.01,0.01)
@@ -320,14 +317,6 @@ func generate_chunk(chunkIndex: Vector2):
 
 		# Set material
 		st.set_material(materials[surfaceIndex])
-		# Set material filter
-		var filterMode = ALL
-		if surfaceIndex < materialFilters.size():
-			filterMode = materialFilters[surfaceIndex]
-		var filterValues = []
-		if surfaceIndex < materialValues.size():
-			for val in materialValues[surfaceIndex].replace(" ","").split(","):
-				filterValues.append(int(val))
 			
 		# Loop through grid
 		for y in int(gridSize.y):
@@ -378,14 +367,6 @@ func generate_chunk(chunkIndex: Vector2):
 						var trigIndex = trig
 						trigValue = trigValues[trigIndex]
 
-					# Filter by values
-					if filterMode == WHITELIST:
-						if not trigValue in filterValues:
-							continue
-					elif filterMode == BLACKLIST:
-						if trigValue in filterValues:
-							continue
-					
 					# Add vertices
 					for i in range(3):
 						var vert = Vector3(cell[trig*6+i*2], 0, cell[trig*6+i*2+1])
