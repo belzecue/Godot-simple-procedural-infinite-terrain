@@ -17,7 +17,6 @@ shader_param/offset_factor = 4.0
 shader_param/average_down = 8.0
 shader_param/sample_neighbors = 4
 shader_param/height = 0.485
-shader_param/blend = 2.455
 
 [node name="Spatial" type="Spatial"]
 
@@ -53,6 +52,7 @@ transform = Transform( 0.515607, -0.627275, -0.583675, 0, -0.681207, 0.732091, -
 shadow_color = Color( 0.22, 0.22, 0.22, 1 )
 
 [node name="ColorRect" type="ColorRect" parent="."]
+visible = false
 material = SubResource( 2 )
 anchor_right = 1.0
 anchor_bottom = 1.0

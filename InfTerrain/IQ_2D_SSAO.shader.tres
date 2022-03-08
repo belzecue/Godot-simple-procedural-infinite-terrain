@@ -10,7 +10,6 @@ uniform float offset_factor = 4.0;
 uniform float average_down = 32.0;
 uniform int sample_neighbors = 8;
 uniform float height: hint_range(0, 1) = 0.25;
-uniform float blend: hint_range(1, 4) = 2.0;
 
 
 void fragment() {
