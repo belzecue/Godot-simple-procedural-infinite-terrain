@@ -9,4 +9,4 @@ onready var material: Material = simple_PCG.materials[0]
 
 
 func _process(delta):
-	material.set("shader_param/cameraPos", global_transform.origin)
+	material.set_shader_param("cameraPos", global_transform.origin)
