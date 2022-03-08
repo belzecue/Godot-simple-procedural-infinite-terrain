@@ -16,9 +16,9 @@ func get_value(pos):
 # Returns height in position based on noise
 func get_height(pos):
 	var height = noise.get_noise_2dv(pos)
-	height *= 6
+	height *= 7
 	height *= abs(height)
-	height = stepify(height,0.5)
+	height = stepify(height,0.025)
 	return height
 
 
