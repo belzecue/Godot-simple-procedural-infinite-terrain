@@ -1,14 +1,18 @@
-[gd_scene load_steps=7 format=2]
+[gd_scene load_steps=9 format=2]
 
 [ext_resource path="res://terrain.material.tres" type="Material" id=1]
 [ext_resource path="res://Example/SimpleGenerator.gd" type="Script" id=2]
 [ext_resource path="res://SimplePCGTerrain.gd" type="Script" id=3]
 [ext_resource path="res://Example/SimplePlayerController.tscn" type="PackedScene" id=4]
 [ext_resource path="res://WorkerThreadPool.gd" type="Script" id=5]
+[ext_resource path="res://IQ_SSAO.shader.tres" type="Shader" id=6]
 
 [sub_resource type="OpenSimplexNoise" id=1]
 octaves = 6
 period = 50.0
+
+[sub_resource type="ShaderMaterial" id=2]
+shader = ExtResource( 6 )
 
 [node name="Spatial" type="Spatial"]
 
@@ -42,3 +46,9 @@ default_worker_thread_count = 1
 [node name="DirectionalLight" type="DirectionalLight" parent="."]
 transform = Transform( 0.515607, -0.627275, -0.583675, 0, -0.681207, 0.732091, -0.856826, -0.377471, -0.351235, 0, 0, 0 )
 shadow_color = Color( 0.22, 0.22, 0.22, 1 )
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource( 2 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
