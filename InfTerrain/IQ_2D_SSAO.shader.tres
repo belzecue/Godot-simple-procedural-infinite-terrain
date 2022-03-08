@@ -1,0 +1,42 @@
+[gd_resource type="Shader" format=2]
+
+[resource]
+code = "// IQ's 2D SSAO from https://www.shadertoy.com/view/Ms23Wm
+
+
+shader_type canvas_item;
+
+uniform float offset_factor = 4.0;
+uniform float average_down = 32.0;
+uniform int sample_neighbors = 8;
+uniform float height: hint_range(0, 1) = 0.25;
+uniform float blend: hint_range(1, 4) = 2.0;
+
+
+void fragment() {
+	vec4 orig_col = texture(SCREEN_TEXTURE, SCREEN_UV);
+    // sample zbuffer (in linear eye space) at the current shading point
+	vec2 iResolution = 1.0 / SCREEN_PIXEL_SIZE;
+	float zr = 1.0-texture( SCREEN_TEXTURE, FRAGCOORD.xy / iResolution ).x;
+
+    // sample neighbor pixels
+	float ao = 0.0;
+	for( int i=0; i<sample_neighbors; i++ )
+	{
+        // get a random 2D offset vector
+        vec2 off = -1.0 + 2.0*texture( SCREEN_TEXTURE, (FRAGCOORD.xy + 23.71*float(i))/iResolution ).xz;	
+        // sample the zbuffer at a neightbor pixel (in a 16 pixel radious)        		
+        float z = 1.0-texture( SCREEN_TEXTURE, (FRAGCOORD.xy + floor(off*offset_factor))/iResolution ).x;
+        // accumulate occlusion if difference is less than 0.1 units		
+		ao += clamp( (zr-z)/0.1, 0.0, 1.0);
+	}
+    // average down the occlusion	
+    ao = clamp( 1.0 - ao/average_down, 0.0, 1.0 );
+	// vertical height/cutoff
+	ao = clamp(max(ao, SCREEN_UV.y + (1.0 - height)), 0.0, 1.0);
+	
+	vec4 AO_MASK = vec4(vec3(ao), 1.0);
+	
+	COLOR = orig_col * AO_MASK; 
+	//COLOR = AO_MASK; 
+}"

@@ -5,6 +5,10 @@ code = "// IQ's SSAO from https://www.shadertoy.com/view/Ms23Wm
 
 shader_type canvas_item;
 
+uniform float offset_factor = 4.0;
+uniform float average_down = 32.0;
+uniform int sample_neighbors = 8;
+
 void fragment() {
 	vec4 orig_col = texture(SCREEN_TEXTURE, SCREEN_UV);
     // sample zbuffer (in linear eye space) at the current shading point
@@ -13,17 +17,26 @@ void fragment() {
 
     // sample neighbor pixels
 	float ao = 0.0;
-	for( int i=0; i<8; i++ )
+	for( int i=0; i<sample_neighbors; i++ )
 	{
         // get a random 2D offset vector
         vec2 off = -1.0 + 2.0*texture( SCREEN_TEXTURE, (FRAGCOORD.xy + 23.71*float(i))/iResolution ).xz;	
         // sample the zbuffer at a neightbor pixel (in a 16 pixel radious)        		
-        float z = 1.0-texture( SCREEN_TEXTURE, (FRAGCOORD.xy + floor(off*16.0))/iResolution ).x;
+        float z = 1.0-texture( SCREEN_TEXTURE, (FRAGCOORD.xy + floor(off*offset_factor))/iResolution ).x;
         // accumulate occlusion if difference is less than 0.1 units		
 		ao += clamp( (zr-z)/0.1, 0.0, 1.0);
 	}
     // average down the occlusion	
-    ao = clamp( 1.0 - ao/32.0, 0.0, 1.0 );
+    ao = clamp( 1.0 - ao/average_down, 0.0, 1.0 );
+	ao = clamp(
+		ao + clamp(
+			SCREEN_UV.y - 0.25,
+			0.0,
+			1.0
+		),
+		0.0,
+		1.0
+	);
 	
 	vec4 AO_MASK = vec4(vec3(ao), 1.0);
 	

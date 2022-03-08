@@ -30,11 +30,16 @@ config/name="InfTerrain"
 run/main_scene="res://Example/Example (MultipleMaterials).tscn"
 config/icon="res://icon.png"
 
+[autoload]
+
+GlobalBB="*res://GlobalBB.gd"
+
 [display]
 
 window/size/width=1280
 window/size/height=720
 window/size/resizable=false
+window/size/fullscreen=true
 window/stretch/mode="viewport"
 window/stretch/aspect="keep"
 
