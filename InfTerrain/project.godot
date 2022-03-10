@@ -12,12 +12,12 @@ _global_script_classes=[ {
 "base": "Spatial",
 "class": "SimplePCGTerrain",
 "language": "GDScript",
-"path": "res://SimplePCGTerrain.gd"
+"path": "res://Terrain/SimplePCGTerrain.gd"
 }, {
-"base": "Node",
+"base": "Reference",
 "class": "WorkerThreadPool",
 "language": "GDScript",
-"path": "res://WorkerThreadPool.gd"
+"path": "res://Terrain/WorkerThreadPool.gd"
 } ]
 _global_script_class_icons={
 "SimplePCGTerrain": "",
@@ -27,12 +27,12 @@ _global_script_class_icons={
 [application]
 
 config/name="InfTerrain"
-run/main_scene="res://Example/Example (MultipleMaterials).tscn"
+run/main_scene="res://Terrain/Example (MultipleMaterials).tscn"
 config/icon="res://icon.png"
 
 [autoload]
 
-GlobalBB="*res://GlobalBB.gd"
+GlobalBB="*res://Scripts/GlobalBB.gd"
 
 [display]
 

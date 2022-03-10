@@ -1,9 +1,9 @@
 [gd_scene load_steps=7 format=2]
 
-[ext_resource path="res://Example/Example.png" type="Texture" id=1]
-[ext_resource path="res://Example/SimpleGenerator.gd" type="Script" id=2]
-[ext_resource path="res://SimplePCGTerrain.gd" type="Script" id=3]
-[ext_resource path="res://Example/SimplePlayerController.tscn" type="PackedScene" id=4]
+[ext_resource path="res://Terrain/Example.png" type="Texture" id=1]
+[ext_resource path="res://Terrain/SimpleGenerator.gd" type="Script" id=2]
+[ext_resource path="res://Terrain/SimplePCGTerrain.gd" type="Script" id=3]
+[ext_resource path="res://Player/SimplePlayerController.tscn" type="PackedScene" id=4]
 
 [sub_resource type="OpenSimplexNoise" id=1]
 octaves = 6
