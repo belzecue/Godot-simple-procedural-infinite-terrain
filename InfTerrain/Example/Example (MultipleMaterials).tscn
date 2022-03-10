@@ -51,7 +51,7 @@ default_worker_thread_count = 1
 transform = Transform( 0.515607, -0.627275, -0.583675, 0, -0.681207, 0.732091, -0.856826, -0.377471, -0.351235, 0, 0, 0 )
 shadow_color = Color( 0.22, 0.22, 0.22, 1 )
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="PostProcessScreen" type="ColorRect" parent="."]
 visible = false
 material = SubResource( 2 )
 anchor_right = 1.0
