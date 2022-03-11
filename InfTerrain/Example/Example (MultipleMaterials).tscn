@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=2]
+[gd_scene load_steps=8 format=2]
 
 [ext_resource path="res://terrain.material.tres" type="Material" id=1]
 [ext_resource path="res://Example/SimpleGenerator.gd" type="Script" id=2]
 [ext_resource path="res://SimplePCGTerrain.gd" type="Script" id=3]
 [ext_resource path="res://Example/SimplePlayerController.tscn" type="PackedScene" id=4]
 [ext_resource path="res://WorkerThreadPool.gd" type="Script" id=5]
+[ext_resource path="res://Resources/TerrainConfig/resTerrainConfig_8x8x8.tres" type="Resource" id=6]
 
 [sub_resource type="OpenSimplexNoise" id=1]
 octaves = 6
@@ -26,8 +27,7 @@ script = ExtResource( 3 )
 threadPoolNode = NodePath("../ThreadPool")
 generatorNode = NodePath("../SimpleTerrainGenerator")
 playerNode = NodePath("../SimplePlayerController")
-chunkLoadRadius = 16
-gridSize = Vector2( 16, 16 )
+terrain_config = ExtResource( 6 )
 materials = [ ExtResource( 1 ) ]
 
 [node name="ChunkDebug" type="Label" parent="."]

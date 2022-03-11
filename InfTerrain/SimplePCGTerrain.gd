@@ -15,11 +15,12 @@ export(NodePath) var threadPoolNode
 export(NodePath) var generatorNode
 export(NodePath) var playerNode
 # Chunk System
-export var chunkLoadRadius: int = 0
+export(Resource) var terrain_config: Resource
+var chunkLoadRadius: int = 0
 #export var chunkSize: Vector2 = Vector2(50,50)
 #export var mapUpdateTime: float = 0.1
 # Grid size (for 1 chunk)
-export var gridSize: Vector2 = Vector2(51,51)
+var gridSize: Vector2 = Vector2(51,51)
 # Enabling/Disabling marching squares
 export var marchingSquares: bool = true
 # Physics
@@ -102,8 +103,18 @@ const cell = PoolRealArray([
 # Connect to generator and start mesh generation
 func _ready():
 	# Signals
-	connect("chunk_spawned", self, "chunk_spawned")
-	connect("chunk_removed", self, "chunk_removed")
+	#connect("chunk_spawned", self, "chunk_spawned")
+	#connect("chunk_removed", self, "chunk_removed")
+	
+	# Load terrain config.
+	assert(terrain_config, "No terrain config!")
+	terrain_config = terrain_config as TerrainConfig
+	chunkLoadRadius = terrain_config.chunkLoadRadius
+	gridSize = terrain_config.gridSize
+	var mat: Material = materials[0] as Material
+	mat.set_shader_param("distance_fade_max", terrain_config.nearDistFade)
+	mat.set_shader_param("distance_fade_min", terrain_config.farDistFade)
+	
 	if threadPoolNode:
 		threadPool = get_node(threadPoolNode) as WorkerThreadPool
 	# Find generator

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://Resources/TerrainConfig/TerrainConfig.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+chunkLoadRadius = 16
+gridSize = Vector2( 16, 16 )
+nearDistFade = 95.0
+farDistFade = 100.0
