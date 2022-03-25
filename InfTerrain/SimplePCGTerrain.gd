@@ -324,7 +324,7 @@ func generate_chunk(chunkIndex: Vector2):
 		# Create new SurfaceTool
 		var st = SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		st.add_smooth_group(true)
+		#st.add_smooth_group(true)
 
 		# Set material
 		st.set_material(materials[surfaceIndex])
