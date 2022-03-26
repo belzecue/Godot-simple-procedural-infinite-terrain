@@ -42,8 +42,6 @@ var loadedChunks = {} # vector2 (pos) = meshInstance
 var inProgressChunks = {} # vector2 (pos) = null
 
 onready var thread: Thread = Thread.new() 
-#var threadTime = 0.0
-#var threadActive = true
 onready var mutex: Mutex = Mutex.new()
 onready var semaphor: Semaphore = Semaphore.new()
 var exit_thread: bool = false
@@ -167,8 +165,8 @@ func run_thread(_i):
 
 func _physics_process(delta):
 	if mutex.try_lock() == OK:
-		semaphor.post()
 		mutex.unlock()
+		semaphor.post()
 
 
 func _exit_tree():
