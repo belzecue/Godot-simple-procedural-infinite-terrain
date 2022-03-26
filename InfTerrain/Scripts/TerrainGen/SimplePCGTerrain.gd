@@ -10,7 +10,6 @@ class_name SimplePCGTerrain
 
 
 # Generator
-export(NodePath) var threadPoolNode
 export(NodePath) var generatorNode
 export(NodePath) var playerNode
 # Chunk System
@@ -33,7 +32,6 @@ export var tileMargin: Vector2 = Vector2(0.01,0.01)
 export var offset: Vector3 = Vector3(-0.5,0,-0.5)
 
 # Generator
-var threadPool: WorkerThreadPool
 var generator
 var generatorHasValueFunc:bool = false
 var generatorHasHeightFunc:bool = false
@@ -42,14 +40,13 @@ var player
 # Chunk loading
 var loadedChunks = {} # vector2 (pos) = meshInstance
 var inProgressChunks = {} # vector2 (pos) = null
-# Second thread
-#var thread: 
+
+onready var thread: Thread = Thread.new() 
 #var threadTime = 0.0
 #var threadActive = true
 onready var mutex: Mutex = Mutex.new()
-#onready var threadTimeMutex: Mutex = Mutex.new()
-
-
+onready var semaphor: Semaphore = Semaphore.new()
+var exit_thread: bool = false
 
 
 # Connect to generator and start mesh generation
@@ -67,8 +64,6 @@ func _ready():
 	mat.set_shader_param("distance_fade_max", terrain_config.nearDistFade)
 	mat.set_shader_param("distance_fade_min", terrain_config.farDistFade)
 	
-	if threadPoolNode:
-		threadPool = get_node(threadPoolNode) as WorkerThreadPool
 	# Find generator
 	if generatorNode:
 		generator = get_node(generatorNode)
@@ -80,15 +75,9 @@ func _ready():
 	# Find player
 	if playerNode:
 		player = get_node(playerNode)
-	# Create thread
-	#thread = Thread.new()
-	#thread.start(self, "map_update", 0)
-
-
-
-
-
-
+		
+	# Start chunk thread.
+	thread.start(self, "run_thread")
 
 
 # Remove chunk
@@ -100,14 +89,10 @@ func remove_chunk(chunkIndex: Vector2):
 	#emit_signal("chunk_removed", chunkIndex)
 	# Remove from array
 	loadedChunks.erase(chunkIndex)
-	
 
-#
-# Chunk System
-#
 
 # Update map at mapUpdateTime rate
-func map_update(_i):
+func map_update():
 	mutex.lock()
 	# Get player position
 	var playerPosition = translation
@@ -171,34 +156,22 @@ func add_collision_node(vertices: PoolVector3Array, meshInstance: MeshInstance) 
 	meshInstance.add_child(staticBody)
 
 
+func run_thread(_i):
+	while true:
+		semaphor.wait()
+		mutex.lock(); var should_exit = exit_thread; mutex.unlock()
+		if should_exit: break
+		# Do Work
+		map_update()
+
+
 func _physics_process(delta):
-	if threadPool.work_queue.size() < threadPool.default_worker_thread_count:
-		threadPool.add_work(self, "map_update")
+	if mutex.try_lock() == OK:
+		semaphor.post()
+		mutex.unlock()
 
 
-
-"""
-# These need to be mutexed
-threadActive
-threadTime
-
-# The rest are only read from the second thread and untouched
-# by the main thread after initialisaton, so don't require any mutex.
-mapUpdateTime
-player
-gridSize
-chunkLoadRadius
-loadedChunks
-tilesheetSize
-tileMargin
-materials
-materialFilters
-materialValues
-marchingSquares
-generatorHasValueFunc
-generatorHasHeightFunc
-cornerVectors
-cell
-offset
-addCollision
-"""
+func _exit_tree():
+	mutex.lock(); exit_thread = true; mutex.unlock()
+	semaphor.post()
+	thread.wait_to_finish()
