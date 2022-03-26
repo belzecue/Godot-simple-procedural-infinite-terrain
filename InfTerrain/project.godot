@@ -10,21 +10,39 @@ config_version=4
 
 _global_script_classes=[ {
 "base": "Spatial",
+"class": "GenerateChunk",
+"language": "GDScript",
+"path": "res://Scripts/TerrainGen/GenerateChunk.gd"
+}, {
+"base": "Resource",
+"class": "GenerateChunkParams",
+"language": "GDScript",
+"path": "res://Scripts/TerrainGen/GenerateChunkParams.gd"
+}, {
+"base": "Spatial",
+"class": "GetTrigsMarching",
+"language": "GDScript",
+"path": "res://Scripts/TerrainGen/GetTrigsMarching.gd"
+}, {
+"base": "Spatial",
 "class": "SimplePCGTerrain",
 "language": "GDScript",
-"path": "res://SimplePCGTerrain.gd"
+"path": "res://Scripts/TerrainGen/SimplePCGTerrain.gd"
 }, {
 "base": "Resource",
 "class": "TerrainConfig",
 "language": "GDScript",
 "path": "res://Resources/TerrainConfig/TerrainConfig.gd"
 }, {
-"base": "Node",
+"base": "Reference",
 "class": "WorkerThreadPool",
 "language": "GDScript",
-"path": "res://WorkerThreadPool.gd"
+"path": "res://Scripts/TerrainGen/WorkerThreadPool.gd"
 } ]
 _global_script_class_icons={
+"GenerateChunk": "",
+"GenerateChunkParams": "",
+"GetTrigsMarching": "",
 "SimplePCGTerrain": "",
 "TerrainConfig": "",
 "WorkerThreadPool": ""
@@ -33,7 +51,7 @@ _global_script_class_icons={
 [application]
 
 config/name="InfTerrain"
-run/main_scene="res://Example/Example (MultipleMaterials).tscn"
+run/main_scene="res://Scenes/Main.tscn"
 config/icon="res://icon.png"
 
 [display]

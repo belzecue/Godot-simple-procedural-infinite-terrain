@@ -1,7 +1,7 @@
 [gd_resource type="ShaderMaterial" load_steps=3 format=2]
 
-[ext_resource path="res://terrain distance fade uniform.shader.tres" type="Shader" id=1]
-[ext_resource path="res://Example/Example.png" type="Texture" id=2]
+[ext_resource path="res://Materials/terrain distance fade uniform.shader.tres" type="Shader" id=1]
+[ext_resource path="res://Materials/TerrainTex.png" type="Texture" id=2]
 
 [resource]
 shader = ExtResource( 1 )
