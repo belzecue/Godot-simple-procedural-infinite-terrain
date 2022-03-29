@@ -1,3 +1,6 @@
 # Godot-specific ignores
 .import/
+.mono/
+*.translation
+export_presets.cfg
 

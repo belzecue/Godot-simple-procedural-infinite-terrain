@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://Scenes/Clouds.tscn" type="PackedScene" id=1]
+
+[sub_resource type="ViewportTexture" id=2]
+flags = 4
+viewport_path = NodePath("Viewport")
+
+[sub_resource type="PanoramaSky" id=3]
+resource_local_to_scene = true
+panorama = SubResource( 2 )
+
+[sub_resource type="Environment" id=4]
+resource_local_to_scene = true
+background_mode = 2
+background_sky = SubResource( 3 )
+
+[node name="WorldEnvironment" type="WorldEnvironment"]
+environment = SubResource( 4 )
+
+[node name="Viewport" parent="." instance=ExtResource( 1 )]
