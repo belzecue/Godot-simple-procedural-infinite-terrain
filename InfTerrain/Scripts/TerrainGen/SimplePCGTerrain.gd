@@ -74,17 +74,6 @@ func _ready():
 	thread.start(self, "_run_thread")
 
 
-# Remove chunk
-func _remove_chunk(chunkIndex: Vector2):
-	# Free nodes
-	var chunk = loadedChunks[chunkIndex]
-	chunk.call_deferred("queue_free")
-	# Emit signal
-	#emit_signal("chunk_removed", chunkIndex)
-	# Remove from array
-	loadedChunks.erase(chunkIndex)
-
-
 # Update map at mapUpdateTime rate
 func _map_update():
 	mutex.lock()
@@ -134,7 +123,9 @@ func _map_update():
 	# Remove unneeded chunks
 	for chunkIndex in loadedChunks:
 		if not chunkIndex in neededChunks:
-			_remove_chunk(chunkIndex)
+			var chunk: MeshInstance = loadedChunks[chunkIndex]
+			chunk.call_deferred("queue_free")
+			loadedChunks.erase(chunkIndex)
 			break
 
 	mutex.unlock()
