@@ -4,6 +4,7 @@ export (float, 0.1, 1.0) var mouse_sensitivity: float = 0.5
 export var speed: float = 20.0
 export (float, 0, 0.95) var smoothing: float = 0.666
 export var gravity: float = 8.0
+export var floor_angle: float = 0.576 # 33 degrees in radians
 export var spawnHeight: float = 10.0
 export var deathHeight: float = -20.0
 var dir := Vector3.ZERO
@@ -63,7 +64,7 @@ func _physics_process(delta):
 	visual_body_transform_old = visual_body_target.global_transform 
 	
 	var velocity = dir.normalized() *speed + Vector3.DOWN*gravity
-	move_and_slide(velocity, Vector3.UP)
+	move_and_slide(velocity, Vector3.UP, true, 4, floor_angle)
 	# Fix endless fall
 	if global_transform.origin.y < deathHeight:
 		global_transform.origin.y = spawnHeight
