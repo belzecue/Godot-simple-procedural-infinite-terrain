@@ -25,12 +25,12 @@ func _ready():
 	smoothing = 1.0 - smoothing
 	set_physics_process(false)
 	remove_child(visual_body)
-	call_deferred("moveCamera")
+	call_deferred("_moveCamera")
 	global_transform.origin.y = spawnHeight
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 
-func moveCamera():
+func _moveCamera():
 	get_parent().add_child(visual_body)
 	set_physics_process(true)
 

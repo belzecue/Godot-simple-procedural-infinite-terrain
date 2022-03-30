@@ -49,10 +49,6 @@ var exit_thread: bool = false
 
 # Connect to generator and start mesh generation
 func _ready():
-	# Signals
-	#connect("chunk_spawned", self, "chunk_spawned")
-	#connect("chunk_removed", self, "chunk_removed")
-	
 	# Load terrain config.
 	assert(terrain_config, "No terrain config!")
 	terrain_config = terrain_config as TerrainConfig
@@ -75,11 +71,11 @@ func _ready():
 		player = get_node(playerNode)
 		
 	# Start chunk thread.
-	thread.start(self, "run_thread")
+	thread.start(self, "_run_thread")
 
 
 # Remove chunk
-func remove_chunk(chunkIndex: Vector2):
+func _remove_chunk(chunkIndex: Vector2):
 	# Free nodes
 	var chunk = loadedChunks[chunkIndex]
 	chunk.call_deferred("queue_free")
@@ -90,7 +86,7 @@ func remove_chunk(chunkIndex: Vector2):
 
 
 # Update map at mapUpdateTime rate
-func map_update():
+func _map_update():
 	mutex.lock()
 	# Get player position
 	var playerPosition = translation
@@ -132,19 +128,19 @@ func map_update():
 			call_deferred("add_child", loadedChunks[chunkIndex])
 			# Add collision
 			if addCollision:
-				call_deferred("add_collision_node", result[1], loadedChunks[chunkIndex])
+				call_deferred("_add_collision_node", result[1], loadedChunks[chunkIndex])
 			inProgressChunks.erase(chunkIndex)
 			break
 	# Remove unneeded chunks
 	for chunkIndex in loadedChunks:
 		if not chunkIndex in neededChunks:
-			remove_chunk(chunkIndex)
+			_remove_chunk(chunkIndex)
 			break
 
 	mutex.unlock()
 
 
-func add_collision_node(vertices: PoolVector3Array, meshInstance: MeshInstance) -> void:
+func _add_collision_node(vertices: PoolVector3Array, meshInstance: MeshInstance) -> void:
 	var concaveShape = ConcavePolygonShape.new()
 	concaveShape.set_faces(vertices)
 	var collisionShape = CollisionShape.new()
@@ -154,13 +150,13 @@ func add_collision_node(vertices: PoolVector3Array, meshInstance: MeshInstance) 
 	meshInstance.add_child(staticBody)
 
 
-func run_thread(_i):
+func _run_thread(_i):
 	while true:
 		semaphor.wait()
 		mutex.lock(); var should_exit = exit_thread; mutex.unlock()
 		if should_exit: break
 		# Do Work
-		map_update()
+		_map_update()
 
 
 func _physics_process(delta):
