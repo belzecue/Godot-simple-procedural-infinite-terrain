@@ -6,5 +6,5 @@
 script = ExtResource( 1 )
 chunkLoadRadius = 16
 gridSize = Vector2( 16, 16 )
-nearDistFade = 95.0
-farDistFade = 100.0
+nearDistFade = 240.0
+farDistFade = 248.0

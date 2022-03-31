@@ -39,7 +39,6 @@ var player
 
 # Chunk loading
 var loadedChunks = {} # vector2 (pos) = meshInstance
-var inProgressChunks = {} # vector2 (pos) = null
 
 onready var thread: Thread = Thread.new() 
 onready var mutex: Mutex = Mutex.new()
@@ -98,8 +97,7 @@ func _map_update():
 				neededChunks[Vector2(-ring,y-ring)+currentChunk] = null
 	# Generate needed chunks
 	for chunkIndex in neededChunks:
-		if not chunkIndex in loadedChunks and not chunkIndex in inProgressChunks:
-			inProgressChunks[chunkIndex] = null
+		if not chunkIndex in loadedChunks:
 			var params = GenerateChunkParams.new(
 				chunkIndex,
 				generator,
@@ -118,7 +116,6 @@ func _map_update():
 			# Add collision
 			if addCollision:
 				call_deferred("_add_collision_node", result[1], loadedChunks[chunkIndex])
-			inProgressChunks.erase(chunkIndex)
 			break
 	# Remove unneeded chunks
 	for chunkIndex in loadedChunks:
