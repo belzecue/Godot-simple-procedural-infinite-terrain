@@ -69,7 +69,7 @@ func _physics_process(delta):
 	var _gravity := Vector3.DOWN * gravity
 	if is_on_floor() or is_on_wall():
 		# regular gravity on ground. Reset lerp amount.
-		gravity_acceleration.z = 0
+		if not gravity_acceleration.z == 0: gravity_acceleration.z = 0
 	else:
 		# accelerated gravity for falling
 		gravity_acceleration.z += delta
