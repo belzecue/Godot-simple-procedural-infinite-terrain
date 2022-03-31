@@ -4,7 +4,7 @@
 [ext_resource path="res://Scripts/TerrainGen/SimpleGenerator.gd" type="Script" id=2]
 [ext_resource path="res://Scripts/TerrainGen/SimplePCGTerrain.gd" type="Script" id=3]
 [ext_resource path="res://Player/SimplePlayerController.tscn" type="PackedScene" id=4]
-[ext_resource path="res://Resources/TerrainConfig/resTerrainConfig_16x16x16.tres" type="Resource" id=6]
+[ext_resource path="res://Resources/TerrainConfig/resTerrainConfig_8x8x8.tres" type="Resource" id=5]
 
 [sub_resource type="OpenSimplexNoise" id=1]
 octaves = 6
@@ -25,7 +25,7 @@ noise = SubResource( 1 )
 script = ExtResource( 3 )
 generatorNode = NodePath("../SimpleTerrainGenerator")
 playerNode = NodePath("../SimplePlayerController")
-terrain_config = ExtResource( 6 )
+terrain_config = ExtResource( 5 )
 materials = [ ExtResource( 1 ) ]
 
 [node name="ChunkDebug" type="Label" parent="."]
