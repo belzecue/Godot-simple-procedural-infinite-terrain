@@ -153,7 +153,8 @@ func _physics_process(delta):
 		semaphor.post()
 
 
-func _exit_tree():
-	mutex.lock(); exit_thread = true; mutex.unlock()
-	semaphor.post()
-	thread.wait_to_finish()
+func _notification(what):
+	if what == NOTIFICATION_PREDELETE:
+		mutex.lock(); exit_thread = true; mutex.unlock()
+		semaphor.post()
+		thread.wait_to_finish()

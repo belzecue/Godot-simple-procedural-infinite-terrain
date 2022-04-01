@@ -1,23 +1,21 @@
-# Adds this node (or parent) to the global "refs" dictionary.
-# Add this script to the node, or incorporate into node's existing script.
-# Tick 'is child node' to register parent then destroy self.
+# Adds parent node to global reference dictionary and destroys self.
+# Or just snip code and add to target node's script.
 
-extends Node
+class_name RegisterGlobal extends Node
 
+# Copy 2 lines below if script node is self, not child.
 export(String) var global_name: String = ""
-export(bool) var is_child_node: bool = false
 onready var globals: Node = get_node_or_null("/root/Globals")
 
 
 func _ready() -> void:
-	if globals:
-		assert(global_name.length() >= 5, self.name + ": global name must be 5 characters minimum!")
+	assert(globals, "Must autoload Globals.gd!")
+	assert(global_name.length() >= 5, self.name + ": global name must be 5 characters minimum!")
+# Normal use, as child node:
+	globals.refs[global_name] = get_parent()
+	queue_free()
+# Remove 2 lines above and only use line below, if script node is self, not child.
+	# globals.refs[global_name] = self
 
-		if is_child_node:
-			globals.refs[global_name] = get_parent()
-			queue_free()
-		else:
-			globals.refs[global_name] = self
-	
 
 
