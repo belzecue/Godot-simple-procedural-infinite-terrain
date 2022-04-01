@@ -28,7 +28,7 @@ func scan_all_children(node: Node):
 			N.call_deferred("queue_free")
 		# Process children
 		if N.get_child_count() > 0:
-			scan_all_children(N)	
+			scan_all_children(N)
 
 
 # Always use this method to retrieve a value by key name.
