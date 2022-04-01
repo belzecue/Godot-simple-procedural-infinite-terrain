@@ -163,6 +163,7 @@ static func exec(params: GenerateChunkParams) -> Array:
 	st.generate_tangents()
 	# Commit
 	meshInstance.mesh = st.commit()
+	meshInstance.name = str(params.chunkIndex)
 	
 	return [meshInstance, vertices]
 

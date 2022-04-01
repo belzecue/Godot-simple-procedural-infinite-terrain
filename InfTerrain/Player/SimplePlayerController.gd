@@ -1,7 +1,7 @@
 extends KinematicBody
 
 # Export Vars
-export (float, 0.1, 1.0) var mouse_sensitivity: float = 0.5
+export (float, 0.1, 1.0) var mouse_sensitivity_x: float = 0.5
 export var speed: float = 20.0
 export (float, 0, 0.95) var smoothing: float = 0.666
 export var gravity: float = 8.0
@@ -58,7 +58,7 @@ func _unhandled_input(event):
 	
 	# Mouse rotation
 	if event is InputEventMouseMotion:
-		rotate_y(-event.relative.x * mouse_sensitivity * 0.01)
+		rotate_y(-event.relative.x * mouse_sensitivity_x * 0.01)
 
 
 # Movement

@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=6 format=2]
 
 [ext_resource path="res://Player/SimplePlayerController.gd" type="Script" id=1]
 [ext_resource path="res://Scripts/TerrainGen/TerrainMaterialUpdate.gd" type="Script" id=2]
+[ext_resource path="res://Player/CamHead.gd" type="Script" id=3]
 
 [sub_resource type="CapsuleMesh" id=3]
 radius = 0.5
@@ -24,6 +25,7 @@ shape = SubResource( 4 )
 
 [node name="CamHead" type="Spatial" parent="."]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7883, 0 )
+script = ExtResource( 3 )
 
 [node name="Camera" type="Camera" parent="."]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7883, 0 )
