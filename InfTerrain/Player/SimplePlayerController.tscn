@@ -1,8 +1,7 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene load_steps=5 format=2]
 
 [ext_resource path="res://Player/SimplePlayerController.gd" type="Script" id=1]
 [ext_resource path="res://Scripts/TerrainGen/TerrainMaterialUpdate.gd" type="Script" id=2]
-[ext_resource path="res://Scripts/RegisterGlobal.gd" type="Script" id=3]
 
 [sub_resource type="CapsuleMesh" id=3]
 radius = 0.5
@@ -19,10 +18,6 @@ visible = false
 mesh = SubResource( 3 )
 material/0 = null
 
-[node name="RegisterGlobal" type="Node" parent="MeshInstance"]
-script = ExtResource( 3 )
-global_name = "player_mesh"
-
 [node name="CollisionShape" type="CollisionShape" parent="."]
 transform = Transform( 1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 1, 0 )
 shape = SubResource( 4 )
@@ -33,7 +28,3 @@ transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7883, 0 )
 [node name="Camera" type="Camera" parent="."]
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7883, 0 )
 script = ExtResource( 2 )
-
-[node name="RegisterGlobal" type="Node" parent="Camera"]
-script = ExtResource( 3 )
-global_name = "mycam"

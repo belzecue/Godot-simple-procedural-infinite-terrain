@@ -20,7 +20,6 @@ func _ready():
 
 func scan_all_children(node: Node):
 	for N in node.get_children():
-		print(N.name)
 		# Action only nodes of class RegisterGlobal
 		if N.get_class() == "RegisterGlobal":
 			var _parent = N.get_parent()
