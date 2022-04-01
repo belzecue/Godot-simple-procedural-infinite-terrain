@@ -1,7 +1,7 @@
 # Adds parent node to global reference dictionary and destroys self.
 # Or just snip code and add to target node's script.
 
-class_name RegisterGlobal extends Node
+class_name RegisterGlobal, "res://register_global.png" extends Node
 
 # Copy 2 lines below if script node is self, not child.
 export(String) var global_name: String = ""

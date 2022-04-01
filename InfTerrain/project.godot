@@ -48,7 +48,7 @@ _global_script_class_icons={
 "GenerateChunk": "",
 "GenerateChunkParams": "",
 "GetTrigsMarching": "",
-"RegisterGlobal": "",
+"RegisterGlobal": "res://register_global.png",
 "SimplePCGTerrain": "",
 "TerrainConfig": "",
 "WorkerThreadPool": ""

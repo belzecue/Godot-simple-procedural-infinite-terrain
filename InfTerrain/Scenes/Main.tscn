@@ -5,7 +5,7 @@
 [ext_resource path="res://Scripts/TerrainGen/SimplePCGTerrain.gd" type="Script" id=3]
 [ext_resource path="res://Player/SimplePlayerController.tscn" type="PackedScene" id=4]
 [ext_resource path="res://Scripts/RegisterGlobal.gd" type="Script" id=5]
-[ext_resource path="res://Resources/TerrainConfig/resTerrainConfig_8x8x8.tres" type="Resource" id=6]
+[ext_resource path="res://Resources/TerrainConfig/resTerrainConfig_1x1x1.tres" type="Resource" id=6]
 
 [sub_resource type="OpenSimplexNoise" id=1]
 octaves = 6
