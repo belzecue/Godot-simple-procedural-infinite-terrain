@@ -75,20 +75,24 @@ func _ready():
 
 # Update map at mapUpdateTime rate
 func _map_update():
-	mutex.lock()
+	
 	# Get player position
-	var playerPosition = translation
-	if player:
-		playerPosition = player.translation
+	mutex.lock(); 
+	var _playerPosition = player.translation
+	var _gridSize = gridSize
+	var _chunkLoadRadius = chunkLoadRadius
+	var _generator = generator
+	mutex.unlock()
+	
 	# Define current chunk
 	var currentChunk = Vector2.ZERO
-	currentChunk.x = floor(playerPosition.x/gridSize.x)
-	currentChunk.y = floor(playerPosition.z/gridSize.y)
+	currentChunk.x = floor(_playerPosition.x/_gridSize.x)
+	currentChunk.y = floor(_playerPosition.z/_gridSize.y)
 	# Define needed chunks
 	var neededChunks = {}
 	neededChunks[currentChunk] = null
-	if chunkLoadRadius != 0:
-		for ring in range(1, chunkLoadRadius+1):
+	if _chunkLoadRadius != 0:
+		for ring in range(1, _chunkLoadRadius+1):
 			for x in range(ring*2+1):
 				neededChunks[Vector2(x-ring,-ring)+currentChunk] = null
 				neededChunks[Vector2(x-ring,ring)+currentChunk] = null
@@ -100,7 +104,7 @@ func _map_update():
 		if not chunkIndex in loadedChunks:
 			var params = GenerateChunkParams.new(
 				chunkIndex,
-				generator,
+				_generator,
 				materials[0],
 				gridSize,
 				tilesheetSize,
@@ -154,7 +158,7 @@ func _physics_process(delta):
 
 
 func _notification(what):
-	if what == NOTIFICATION_PREDELETE:
+	if what == NOTIFICATION_PREDELETE and thread.is_active():
 		mutex.lock(); exit_thread = true; mutex.unlock()
 		semaphor.post()
 		thread.wait_to_finish()
